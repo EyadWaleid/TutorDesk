@@ -59,6 +59,7 @@ dev_dependencies:
   get_it:
   rxdart:
   shared_preferences:
+  shimmer:
 
 
 

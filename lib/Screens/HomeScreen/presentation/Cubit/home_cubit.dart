@@ -9,30 +9,29 @@ import 'package:tutordesk/Screens/HomeScreen/Domain/GetNumberOfStudents.dart';
 import 'package:tutordesk/Screens/HomeScreen/Domain/GetUserUpcomingSessions.dart';
 import 'package:tutordesk/Screens/HomeScreen/data/Models/Sessions.dart';
 import 'package:tutordesk/Screens/HomeScreen/presentation/Model/TeacherWorkData.dart';
-
 part 'home_state.dart';
-
 class HomeCubit extends Cubit<HomeState> {
-  final GetUserUpcomingSessions getUserUpcomingSession;
-  final GetNumberOfStudents getNumberOfStudents;
-  final GetNumberOfSessions getNumberOfSessions;
-  final GetNumberOFClasses getNumberOfClasses;
+  final GetUserUpcomingSessions _getUserUpcomingSession;
+  final GetNumberOfStudents _getNumberOfStudents;
+  final GetNumberOfSessions _getNumberOfSessions;
+  final GetNumberOFClasses _getNumberOfClasses;
 
   // Active Stream Subscriptions
   StreamSubscription? _teacherDataSubscription;
   StreamSubscription? _upcomingSessionsSubscription;
 
   HomeCubit({
-    required this.getUserUpcomingSession,
-    required this.getNumberOfStudents,
-    required this.getNumberOfSessions,
-    required this.getNumberOfClasses,
+    required this._getUserUpcomingSession,
+    required this._getNumberOfStudents,
+    required this._getNumberOfSessions,
+    required this._getNumberOfClasses,
   }) : super(HomeInitial());
 
   static HomeCubit get(context) => BlocProvider.of<HomeCubit>(context);
 
   /// 1. WATCH REAL-TIME COUNTERS (Students, Sessions, Classes)
   void watchTeacherWorkData() {
+    print("Loading");
     emit(TeacherWorkDataLoading());
 
     // Cancel existing subscription to prevent leaks
@@ -40,9 +39,9 @@ class HomeCubit extends Cubit<HomeState> {
 
     // Combine all 3 Drift counter streams into a single emission
     _teacherDataSubscription = Rx.combineLatest3<int, int, int, TeacherWorkData>(
-      getNumberOfStudents.getNumberOfStudents() , // Stream<int>
-      getNumberOfSessions.getNumberOfSessions(), // Stream<int>
-      getNumberOfClasses.getNumberOfGroups(),  // Stream<int>
+      _getNumberOfStudents.getNumberOfStudents() , // Stream<int>
+      _getNumberOfSessions.getNumberOfSessions(), // Stream<int>
+      _getNumberOfClasses.getNumberOfGroups(),  // Stream<int>
           (students, sessions, classes) => TeacherWorkData(
         numberOfStudents: students,
         numberOfSessions: sessions,
@@ -50,9 +49,11 @@ class HomeCubit extends Cubit<HomeState> {
       ),
     ).listen(
           (data) {
-        emit(TeacherWorkDataLoaded(teacherWorkData: data));
+            print("the data is returned $data");
+            emit(TeacherWorkDataLoaded(teacherWorkData: data));
       },
       onError: (error) {
+            print("there is an error $error");
         emit(TeacherWorkDataError(
             errorMessage: 'Failed to watch teacher work data: $error'));
       },
@@ -68,7 +69,7 @@ class HomeCubit extends Cubit<HomeState> {
     _upcomingSessionsSubscription?.cancel();
 
     // Listen to live database updates from Drift DAO
-    _upcomingSessionsSubscription = getUserUpcomingSession
+    _upcomingSessionsSubscription = _getUserUpcomingSession
         .getUpcomingSessions()
         .listen(
           (sessions) {
