@@ -12,13 +12,53 @@ class StartTimeField extends StatefulWidget {
 
 class _StartTimeFieldState extends State<StartTimeField> {
   TimeOfDay? _time; // null = nothing chosen yet
+  Future<void> _pickTime({required TutorDeskColours themeColour}) async {
+    final themeColor = Theme.of(context).extension<TutorDeskColours>();
 
-  Future<void> _pickTime() async {
     final picked = await showTimePicker(
       context: context,
       initialTime: _time ?? const TimeOfDay(hour: 18, minute: 0),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            timePickerTheme: TimePickerThemeData(
+              backgroundColor: Colors.white,
+              hourMinuteColor: WidgetStateColor.resolveWith((states) {
+                return states.contains(WidgetState.selected)
+                    ? themeColour.primaryLightGreen   // the box being edited
+                    : themeColour.primaryOffWhite;    // the other box
+              }),
+              hourMinuteTextColor: WidgetStateColor.resolveWith((states) {
+                return states.contains(WidgetState.selected)
+                    ? themeColour.primaryColour       // teal numbers
+                    : themeColour.primaryBlack;
+              }),
+              dayPeriodColor: WidgetStateColor.resolveWith((states) {
+                return states.contains(WidgetState.selected)
+                    ? themeColour.primaryLightGreen   // chosen half
+                    : Colors.transparent;             // other half
+              }),
+              dayPeriodTextColor: WidgetStateColor.resolveWith((states) {
+                return states.contains(WidgetState.selected)
+                    ? themeColour.primaryColour
+                    : themeColour.textGrey;
+              }),
+              dialBackgroundColor: themeColour.primaryOffWhite,      // the clock face
+              dialHandColor: themeColour.primaryColour,               // the hand and the circle
+              entryModeIconColor: themeColour.primaryColour,          // keyboard icon
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: themeColour.primaryColour,           // Cancel / OK
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
-    if (picked == null || !mounted) return; // cancelled, so do nothing
+
+    if (picked == null || !mounted) return;
     setState(() => _time = picked);
     widget.onChanged(picked);
   }
@@ -28,7 +68,7 @@ class _StartTimeFieldState extends State<StartTimeField> {
     final themeColor = Theme.of(context).extension<TutorDeskColours>();
 
     return InkWell(
-      onTap: _pickTime,
+      onTap: () => _pickTime(themeColour: themeColor!),
       borderRadius: BorderRadius.circular(16.r),
       child: Container(
         width: double.infinity,
