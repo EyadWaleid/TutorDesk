@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../Core/Style/coloursExtention.dart';
+class DetailGroup extends StatelessWidget {
+   DetailGroup({super.key});
+  static const _tabs = ['Attendance', 'Homework', 'Attitude', 'Notes', 'Exam', 'Student', 'Session'];
+  // var _tabController = TabController(length: 5, vsync: ScrollableState());
+
+  @override
+  Widget build(BuildContext context) {
+    final themeColor = Theme.of(context).extension<TutorDeskColours>();
+    
+    return  SafeArea(
+      child: DefaultTabController(
+        length: _tabs.length,
+        child: Scaffold(
+          backgroundColor: themeColor?.backgroundColour,
+          body: Column(
+            children: [
+            DetailGroupAppBar(themeColor),
+              ColoredBox(
+                color: Colors.white,
+                child: TabBar(
+                  tabs: _tabs.map((tab) => Tab(text: tab)).toList(),
+                  tabAlignment: TabAlignment.start,
+                  isScrollable: true,
+                  labelColor: themeColor?.primaryColour ,
+                  indicatorColor: themeColor?.primaryColour,
+                  unselectedLabelColor: themeColor?.textGrey,
+                ),
+              )
+          ],),
+        ),
+      ),
+    );
+  }
+
+  Container DetailGroupAppBar(TutorDeskColours? themeColor) {
+    return Container(
+          height: 125.h,
+          width: double.infinity,
+          color: Colors.white,
+          child:Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text("Grade 1",style: TextStyle(fontSize: 20.sp,fontWeight: FontWeight.bold),),
+                SizedBox(height: 7.h,),
+                Row(
+                  children: [
+                    Container(
+                      height: 25.h,
+                      width: 49.w,
+                      decoration: BoxDecoration(
+                          color: themeColor?.primaryOffWhite,
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: Border.all(color: themeColor!.textGrey.withOpacity(0.3))
+                      ),
+                      child: Center(child: Text("Mon",style: TextStyle(fontSize: 12.sp,color: themeColor!.textGrey),)),
+                    ) ,
+                    SizedBox(width: 7.w,),
+                    Container(
+                      height: 25.h,
+                      width: 49.w,
+                      decoration: BoxDecoration(
+                          color: themeColor?.primaryOffWhite,
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: Border.all(color: themeColor!.textGrey.withOpacity(0.3))
+                      ),
+                      child: Center(child: Text("Wed",style: TextStyle(fontSize: 12.sp,color: themeColor!.textGrey),)),
+                    ) ,
+                    SizedBox(width: 7.w,),
+
+                    Container(
+                      height: 23.h,
+                      width: 84.w,
+                      padding: EdgeInsets.symmetric(horizontal: 8.w , vertical: 4.h),
+                      decoration: BoxDecoration(
+                          color: themeColor?.primaryLightGreen,
+                          borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.access_time_outlined, color: themeColor.primaryColour,size: 12,),
+                          SizedBox(width: 4.w,),
+                          Text("4:00 PM",style: TextStyle(fontSize: 12.sp,color: themeColor.primaryColour , fontWeight: FontWeight.bold),),
+                        ],
+                      ),
+                    ) ,
+                  ],
+                ) ,
+                SizedBox(height: 14.h,),
+
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w , vertical: 10.h),
+                  height: 35.h,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      color: themeColor?.primaryOffWhite,
+                      borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.group , color: themeColor?.textGrey,size: 14,),
+                      SizedBox(width: 4.w,),
+                      Text("5 Students",style: TextStyle(fontSize: 12.sp,color: themeColor?.primaryBlack),),
+                      SizedBox(width: 9.w,),
+                      Icon(Icons.calendar_today_outlined, color: themeColor?.textGrey,size: 14,),
+                      SizedBox(width: 4.w,),
+                      Text("2 Sessions/Week ",style: TextStyle(fontSize: 12.sp,color: themeColor?.primaryBlack),),
+                      SizedBox(width: 9.w,),
+                      Icon(Icons.money_sharp, color: themeColor?.textGrey,size: 14,),
+                      SizedBox(width: 4.w,),
+                      Text("50 EGP/student",style: TextStyle(fontSize: 12.sp,color: themeColor?.primaryBlack),),
+                    ],
+                  ),
+                ) ,
+
+              ],),
+          ),
+        );
+  }
+}

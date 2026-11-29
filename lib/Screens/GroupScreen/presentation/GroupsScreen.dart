@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/CreatGroupSheet.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/DetailGroup.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,7 +41,8 @@ class GroupScreen extends StatelessWidget {
                       bottom: 20.h,
                     ),
                     physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) => GroupCard(themeColors) ,
+                    itemBuilder: (context, index) => GestureDetector(
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => DetailGroup())),child: GroupCard(themeColors)) ,
                     separatorBuilder: (context, index) => SizedBox(height: 12.h,),
                     itemCount: 10)
       
