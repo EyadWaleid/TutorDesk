@@ -29,7 +29,14 @@ class DetailGroup extends StatelessWidget {
                   indicatorColor: themeColor?.primaryColour,
                   unselectedLabelColor: themeColor?.textGrey,
                 ),
-              )
+              ) ,
+              Expanded(
+                child: TabBarView(
+                  children: _tabs.map((tab) {
+                    return Center(child: Text('Content for $tab'));
+                  }).toList(),
+                ),
+              ),
           ],),
         ),
       ),

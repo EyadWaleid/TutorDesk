@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/GroupsScreen.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendanceScreen.dart';
 import 'package:tutordesk/Screens/HomeScreen/presentation/Cubit/home_cubit.dart';
 import 'package:tutordesk/Screens/HomeScreen/presentation/view/MainPage.dart';
 
@@ -18,7 +19,7 @@ class Routing {
       ),
       branches: [
         StatefulShellBranch(routes: [
-          GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+          GoRoute(path: '/', builder: (context, state) => const AttendanceScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(path: '/search', builder: (_, __) =>  GroupScreen()),
