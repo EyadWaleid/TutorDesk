@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/StudentAttendentItem.dart';
 
 import '../../../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,9 +17,24 @@ class AttendanceScreen extends StatefulWidget {
 }
 
 class _AttendanceScreenState extends State<AttendanceScreen> {
-  @override
+  var studentStatus = AttendanceStatus.absent;
+
   void _setStatus(Student student, AttendanceStatus status) {
     setState(() => student.status = status);
+  }
+
+  final List<Student> _students = [
+    Student(name: 'Ahmed Al-Rashidi', phone: '+966501234567', color: const Color(0xFF0D9488)),
+    Student(name: 'Fatima Al-Zahra', phone: '+966509876543', color: const Color(0xFF6C63FF)),
+    Student(name: 'Mohammed Al-Otaibi', phone: '+966503456789', color: const Color(0xFF10B981)),
+    Student(name: 'Sara Al-Ghamdi', phone: '+966505678901', color: const Color(0xFFFF9800)),
+  ];
+  void _attendAllStudents(){
+  setState(() {
+    for (var student in _students) {
+      student.status = AttendanceStatus.present;
+    }
+  });
   }
   @override
   Widget build(BuildContext context) {
@@ -37,9 +53,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 SizedBox(height: 12,),
                 Row(
                   children: [
-                    Text("Students (4)",style: TextStyle(fontSize: 14.sp,fontWeight: FontWeight.bold),),
+                    Text("Students (${_students.length})",style: TextStyle(fontSize: 14.sp,fontWeight: FontWeight.bold),),
                     Spacer(),
-                    TextButton(onPressed: () {}, child: Row(children: [
+                    TextButton(onPressed: _attendAllStudents, child: Row(children: [
                       Icon(Icons.checklist_outlined,size: 16.sp,color: themeColor?.primaryColour,),
                       SizedBox(width: 5.w,),
                       Text("Make all present",style: TextStyle(fontSize: 12.sp,fontWeight: FontWeight.bold,color: themeColor?.primaryColour),),
@@ -58,34 +74,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   child: ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    // padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 14.h),
                     itemCount: 4,
                     separatorBuilder: (context, index) => Divider(height: 1, thickness: 1, color: themeColor.primaryBlack.withOpacity(0.06)) ,
-                    itemBuilder: (context, index) => Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 14.h),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundColor: themeColor.primaryOffWhite,
-                            child: Icon(Icons.person_outline_rounded,color: themeColor.primaryBlack.withOpacity(0.3),size: 20,),
-                          ),
-                          SizedBox(width: 12.w,),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("Ahmed Al-Rashidi",style: TextStyle(fontSize: 14.sp,fontWeight: FontWeight.bold),),
-                              SizedBox(height: 4.h,),
-                              Text("+201123456789",style: TextStyle(fontSize: 11.sp,color: themeColor.textGrey),),
-                            ],
-                          ),
-                          Spacer(),
-                          StatusToggle(value:AttendanceStatus.absent , onChanged:(value) => _setStatus(Student(name: "name", phone: "dfasfdsa", color: Colors.white), value), )
-
-
-                        ],
-                      ),
-                    ) ,
+                    itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], onStatusChanged: _setStatus,) ,
                   ),
                 )
 

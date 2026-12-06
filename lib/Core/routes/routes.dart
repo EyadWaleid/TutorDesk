@@ -19,7 +19,7 @@ class Routing {
       ),
       branches: [
         StatefulShellBranch(routes: [
-          GoRoute(path: '/', builder: (context, state) => const AttendanceScreen()),
+          GoRoute(path: '/', builder: (context, state) => HomeScreen()),
         ]),
         StatefulShellBranch(routes: [
           GoRoute(path: '/search', builder: (_, __) =>  GroupScreen()),

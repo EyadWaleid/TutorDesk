@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/AttendanceScreen.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
 class DetailGroup extends StatelessWidget {
@@ -32,9 +33,9 @@ class DetailGroup extends StatelessWidget {
               ) ,
               Expanded(
                 child: TabBarView(
-                  children: _tabs.map((tab) {
-                    return Center(child: Text('Content for $tab'));
-                  }).toList(),
+                  children: [
+                    AttendanceScreen()
+                  ],
                 ),
               ),
           ],),

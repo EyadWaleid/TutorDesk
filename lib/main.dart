@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'Core/DI/get_it.dart';
 import 'Core/Style/ThemeApp.dart';
 import 'Core/routes/routes.dart';
-
 void main()async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupLocator();
