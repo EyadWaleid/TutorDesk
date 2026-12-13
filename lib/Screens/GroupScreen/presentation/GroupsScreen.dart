@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tutordesk/Screens/GroupScreen/presentation/CreatGroupSheet.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/CreateGroup/CreatGroupSheet.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/DetailGroup.dart';
 
 import '../../../Core/Style/coloursExtention.dart';

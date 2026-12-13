@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tutordesk/Core/Widgets/MainTextFormField.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/DaySelector.dart';
 
-import '../../../Core/Style/coloursExtention.dart';
+import '../../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'StartTimeField.dart';

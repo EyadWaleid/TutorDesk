@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/AttendanceScreen.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/HomeWork/HomeWork.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
 class DetailGroup extends StatelessWidget {
    DetailGroup({super.key});
-  static const _tabs = ['Attendance', 'Homework', 'Attitude', 'Notes', 'Exam', 'Student', 'Session'];
-  // var _tabController = TabController(length: 5, vsync: ScrollableState());
-
+  static const _tabs = ['Student','Attendance', 'Homework', 'Attitude', 'Exam'  ];
   @override
   Widget build(BuildContext context) {
     final themeColor = Theme.of(context).extension<TutorDeskColours>();
-    
+
     return  SafeArea(
       child: DefaultTabController(
         length: _tabs.length,
@@ -34,10 +33,46 @@ class DetailGroup extends StatelessWidget {
               Expanded(
                 child: TabBarView(
                   children: [
-                    AttendanceScreen()
+                    Center(
+                      child: Text("Student"),
+                    ),
+                    AttendanceScreen(),
+                    Homework(),
+                    Center(
+                      child: Text("Attitude"),
+                    ),
+                    Center(
+                      child: Text("Exam"),
+                    )
                   ],
                 ),
               ),
+              Builder(
+                builder: (context) {
+                  final tabController = DefaultTabController.of(context);
+                  return ListenableBuilder(
+                    listenable: DefaultTabController.of(context),
+                    builder: (context, child) {
+                      final controller = DefaultTabController.of(context);
+                      if(controller.index != 1 ) return SizedBox.shrink();
+                      return Container(
+                        width:double.infinity ,
+                        height: 69.h,
+                        color: Colors.white,
+                        padding: EdgeInsets.symmetric(horizontal: 16.w , vertical: 12.h),
+                        child:SizedBox(
+                          width:  double.infinity,
+                          child: MaterialButton(onPressed: () {},
+                            color: themeColor!.primaryColour,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            child: Text("Save Attendance", style: TextStyle(color: Colors.white , fontSize: 14.sp),),),
+                        ),
+                      );
+                    },
+                  );
+                }
+              )
+
           ],),
         ),
       ),
