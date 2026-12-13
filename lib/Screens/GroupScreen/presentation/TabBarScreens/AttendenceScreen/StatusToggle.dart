@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-
 import '../../../../../Core/Style/coloursExtention.dart';
-import '../../Model/Student.dart';
+import '../ToggleOption.dart';
 
-class StatusToggle extends StatelessWidget {
+class StatusToggle<T> extends StatelessWidget {
   const StatusToggle({
     super.key,
     required this.value,
+    required this.options,
     required this.onChanged,
   });
-  final AttendanceStatus value;
-  final ValueChanged<AttendanceStatus> onChanged;
 
-
+  final T value;
+  final List<ToggleOption<T>> options;
+  final ValueChanged<T> onChanged;
   @override
   Widget build(BuildContext context) {
     var themeColor = Theme.of(context).extension<TutorDeskColours>();
@@ -26,15 +26,14 @@ class StatusToggle extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _item(AttendanceStatus.present, Icons.check_rounded , themeColor),
-          _item(AttendanceStatus.late, Icons.access_time_rounded , themeColor),
-          _item(AttendanceStatus.absent, Icons.close_rounded, themeColor),
+          _item(options[0].value,  Icons.check_rounded, themeColor),
+          _item(options[1].value, Icons.access_time_rounded, themeColor),
+          _item(options[2].value, Icons.close_rounded, themeColor),
         ],
       ),
     );
   }
-
-  Widget _item(AttendanceStatus status, IconData icon, var themeColor) {
+  Widget _item(T status, IconData icon, var themeColor) {
     final selected = value == status;
     return GestureDetector(
       onTap: () => onChanged(status),

@@ -72,13 +72,11 @@ class DetailGroup extends StatelessWidget {
                   );
                 }
               )
-
           ],),
         ),
       ),
     );
   }
-
   Container DetailGroupAppBar(TutorDeskColours? themeColor) {
     return Container(
           height: 125.h,

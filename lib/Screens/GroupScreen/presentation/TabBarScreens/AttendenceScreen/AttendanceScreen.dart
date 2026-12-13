@@ -5,9 +5,9 @@ import '../../../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../Model/Student.dart';
+import '../ToggleOption.dart';
 import 'AttendanceSummary.dart';
 import 'GroupCalender.dart';
-import 'StatusToggle.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
@@ -17,7 +17,6 @@ class AttendanceScreen extends StatefulWidget {
 }
 
 class _AttendanceScreenState extends State<AttendanceScreen> {
-  var studentStatus = AttendanceStatus.absent;
 
   void _setStatus(Student student, AttendanceStatus status) {
     setState(() => student.status = status);
@@ -76,7 +75,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: 4,
                     separatorBuilder: (context, index) => Divider(height: 1, thickness: 1, color: themeColor.primaryBlack.withOpacity(0.06)) ,
-                    itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], onStatusChanged: _setStatus,) ,
+                    itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], options: [
+                      ToggleOption<AttendanceStatus>(AttendanceStatus.present),
+                      ToggleOption<AttendanceStatus>(AttendanceStatus.late),
+                      ToggleOption<AttendanceStatus>(AttendanceStatus.absent),
+                    ], onChanged: (value) {
+                      _setStatus(_students[index], value);
+                    }, value: _students[index].status,) ,
                   ),
                 )
 

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../Core/Style/coloursExtention.dart';
 import '../../Model/Student.dart';
+import '../ToggleOption.dart';
 import 'StatusToggle.dart';
 
-class StudentAttendentItem extends StatelessWidget {
+class StudentAttendentItem<T> extends StatelessWidget {
   Student student;
-  final void Function(Student student, AttendanceStatus status) onStatusChanged;
-   StudentAttendentItem({required this.student, required this.onStatusChanged});
-
+  final ValueChanged<T> onChanged;
+  StudentAttendentItem({required this.student, required this.onChanged, required this.options, required this.value});
+  List<ToggleOption<T>> options ;
+  final T value;
   @override
   Widget build(BuildContext context) {
     var themeColor = Theme.of(context).extension<TutorDeskColours>()!;
@@ -31,11 +33,8 @@ class StudentAttendentItem extends StatelessWidget {
             ],
           ),
           Spacer(),
-          StatusToggle(value: student.status, onChanged:(value) => onStatusChanged(student, value) )
-
-
-        ],
-      ),
-    );
+          StatusToggle(value:value , onChanged:(value) => onChanged(value), options: options,)
+          ], )
+      );
   }
 }
