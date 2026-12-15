@@ -2,7 +2,7 @@ import 'dart:ui';
 
 enum AttendanceStatus { present, late, absent }
 enum HomeworkStatus { done, late, missing }
-enum AttitudeStatus { good, average, poor }
+enum AttitudeStatus { excellent ,good, poor }
 class Student {
   Student({
     required this.name,
@@ -10,7 +10,7 @@ class Student {
     required this.color,
     this.status = AttendanceStatus.present,
     this.homeworkStatus = HomeworkStatus.done,
-    this.attitudeStatus = AttitudeStatus.average,
+    this.attitudeStatus = AttitudeStatus.poor,
   });
 
   final String name;

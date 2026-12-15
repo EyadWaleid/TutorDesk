@@ -38,9 +38,7 @@ class DetailGroup extends StatelessWidget {
                     ),
                     AttendanceScreen(),
                     Homework(),
-                    Center(
-                      child: Text("Attitude"),
-                    ),
+                   AttendanceScreen(),
                     Center(
                       child: Text("Exam"),
                     )
@@ -50,11 +48,28 @@ class DetailGroup extends StatelessWidget {
               Builder(
                 builder: (context) {
                   final tabController = DefaultTabController.of(context);
+
+
                   return ListenableBuilder(
                     listenable: DefaultTabController.of(context),
                     builder: (context, child) {
+                      if(tabController.index == 0){
+                        return SizedBox.shrink();
+                      }
+                      var label = "Save Attendance" ;
+                      if (tabController.index == 1) {
+                        label = "Save Attendance";
+                      }
+                      else if (tabController.index == 2) {
+                        label = "Save Homework";
+                      }
+                      else if (tabController.index == 3) {
+                        label = "Save Attitude";
+                      }
+                      else if (tabController.index == 4) {
+                        label = "Save Exam";
+                      }
                       final controller = DefaultTabController.of(context);
-                      if(controller.index != 1 ) return SizedBox.shrink();
                       return Container(
                         width:double.infinity ,
                         height: 69.h,
@@ -65,7 +80,7 @@ class DetailGroup extends StatelessWidget {
                           child: MaterialButton(onPressed: () {},
                             color: themeColor!.primaryColour,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                            child: Text("Save Attendance", style: TextStyle(color: Colors.white , fontSize: 14.sp),),),
+                            child: Text( label, style: TextStyle(color: Colors.white , fontSize: 14.sp),),),
                         ),
                       );
                     },

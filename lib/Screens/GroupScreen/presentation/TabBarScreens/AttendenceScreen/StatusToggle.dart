@@ -26,9 +26,9 @@ class StatusToggle<T> extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _item(options[0].value,  Icons.check_rounded, themeColor),
-          _item(options[1].value, Icons.access_time_rounded, themeColor),
-          _item(options[2].value, Icons.close_rounded, themeColor),
+          _item(options[0].value, options[0].iconData ?? Icons.check_rounded, themeColor),
+          _item(options[1].value, options[1].iconData ?? Icons.access_time_rounded, themeColor),
+          _item(options[2].value, options[2].iconData ?? Icons.close_rounded, themeColor),
         ],
       ),
     );

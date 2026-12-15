@@ -45,9 +45,6 @@ class GroupScreen extends StatelessWidget {
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => DetailGroup())),child: GroupCard(themeColors)) ,
                     separatorBuilder: (context, index) => SizedBox(height: 12.h,),
                     itemCount: 10)
-      
-      
-      
               ],
             ),
           ),
@@ -55,7 +52,6 @@ class GroupScreen extends StatelessWidget {
       ),
     );
   }
-
   Container GroupCard(TutorDeskColours? themeColors)  {
     return Container(
                 height: 113.h,
@@ -89,8 +85,6 @@ class GroupScreen extends StatelessWidget {
                               Text("Per student",style: TextStyle(fontSize: 11.sp , fontWeight: FontWeight.bold, color: themeColors?.textGrey))
                             ],
                           ),
-
-
                         ],
                       ),
                       SizedBox(height: 15.h,),
@@ -117,25 +111,14 @@ class GroupScreen extends StatelessWidget {
                                     decoration:  BoxDecoration(
                                         color: themeColors?.primaryOffWhite,
                                         borderRadius: BorderRadius.circular(8)
-
                                     ),
-
                                     child:Center(child: Text("Mon",style: TextStyle(fontSize: 11.sp , color: themeColors.textGrey ),)) ,
-
-
                                   ),
                               itemCount: 2,
                             ),
                           )
-
-
-
-
-
-
                         ],
                       )
-
                     ],
                   ),
                 ),

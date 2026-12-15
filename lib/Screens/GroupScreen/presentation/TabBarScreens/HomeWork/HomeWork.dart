@@ -75,7 +75,7 @@ class _HomeworkState extends State<Homework> {
                     itemCount: 4,
                     separatorBuilder: (context, index) => Divider(height: 1, thickness: 1, color: themeColor.primaryBlack.withOpacity(0.06)) ,
                     itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], onChanged: (status) => _setStatus(_students[index], status), options: [                      ToggleOption<HomeworkStatus>( HomeworkStatus.done  ),
-                      ToggleOption<HomeworkStatus>( HomeworkStatus.late),
+                      ToggleOption<HomeworkStatus>( HomeworkStatus.late ),
                       ToggleOption<HomeworkStatus>(HomeworkStatus.missing ),
                     ], value: _students[index].homeworkStatus,) ),
                 )

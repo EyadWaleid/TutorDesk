@@ -54,7 +54,7 @@ class _AttitudeScreenState extends State<AttitudeScreen> {
                     TextButton(onPressed: (){
                       _markAllAsGood();
                     }, child: Row(children: [
-                      Icon(Icons.checklist_outlined,size: 16.sp,color: themeColor?.primaryColour,),
+                      Icon(Icons.thumb_up_alt_outlined,size: 16.sp,color: themeColor?.primaryColour,),
                       SizedBox(width: 5.w,),
                       Text("Make all good",style: TextStyle(fontSize: 12.sp,fontWeight: FontWeight.bold,color: themeColor?.primaryColour),),
                     ],))
@@ -73,9 +73,9 @@ class _AttitudeScreenState extends State<AttitudeScreen> {
                       itemCount: 4,
                       separatorBuilder: (context, index) => Divider(height: 1, thickness: 1, color: themeColor.primaryBlack.withOpacity(0.06)) ,
                       itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], onChanged: (status) => _setStatus(_students[index],status), options: [
-                        ToggleOption<AttitudeStatus>( AttitudeStatus.good  ),
-                        ToggleOption<AttitudeStatus>( AttitudeStatus.average),
-                        ToggleOption<AttitudeStatus>(AttitudeStatus.poor),
+                        ToggleOption<AttitudeStatus>( AttitudeStatus.excellent , iconData: Icons.star_border_purple500_sharp ),
+                        ToggleOption<AttitudeStatus>( AttitudeStatus.good , iconData:  Icons.thumb_up_alt_outlined),
+                        ToggleOption<AttitudeStatus>(AttitudeStatus.poor, iconData: Icons.warning_amber),
                       ], value: _students[index].attitudeStatus,) ),
                 )
               ],
