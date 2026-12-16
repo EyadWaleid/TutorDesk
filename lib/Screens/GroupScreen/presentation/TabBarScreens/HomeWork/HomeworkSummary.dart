@@ -5,10 +5,14 @@ class HomeworkSummary extends StatelessWidget {
     required this.present,
     required this.late,
     required this.absent,
+    this.icons,
+    this.labels
   });
   final int present;
   final int late;
   final int absent;
+  final List<IconData>? icons ;
+  final List<String>? labels ;
   @override
   Widget build(BuildContext context) {
     return IntrinsicHeight(
@@ -18,8 +22,8 @@ class HomeworkSummary extends StatelessWidget {
           Expanded(
             child: statCard(
               count: present,
-              label: 'Done',
-              icon: Icons.check_rounded,
+              label: labels != null && labels!.isNotEmpty ? labels![0] : 'Done',
+              icon: icons != null && icons!.isNotEmpty ? icons![0] : Icons.check_rounded,
               iconColor: const Color(0xFF0F766E),
               iconBackground: const Color(0xFFE3F1F1),
             ),
@@ -28,8 +32,8 @@ class HomeworkSummary extends StatelessWidget {
           Expanded(
             child: statCard(
               count: late,
-              label: 'Late',
-              icon: Icons.access_time_rounded,
+              label: labels != null && labels!.isNotEmpty ? labels![1] : 'Late',
+              icon: icons != null && icons!.isNotEmpty ? icons![1] : Icons.access_time_rounded,
               iconColor: const Color(0xFFE8730C),
               iconBackground: const Color(0xFFFFF0DC),
             ),
@@ -38,8 +42,8 @@ class HomeworkSummary extends StatelessWidget {
           Expanded(
             child: statCard(
               count: absent,
-              label: 'Missing',
-              icon: Icons.close_rounded,
+              label: labels != null && labels!.isNotEmpty ? labels![2] : 'Missing',
+              icon: icons != null && icons!.isNotEmpty ? icons![2] : Icons.close_rounded,
               iconColor: const Color(0xFFFF1F57),
               iconBackground: const Color(0xFFFFE3E8),
             ),

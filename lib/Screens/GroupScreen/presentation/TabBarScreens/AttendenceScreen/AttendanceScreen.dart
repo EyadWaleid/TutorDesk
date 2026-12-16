@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/StudentAttendentItem.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/StudentAttendentItem.dart';
 
 import '../../../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,7 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../Model/Student.dart';
 import '../ToggleOption.dart';
 import 'AttendanceSummary.dart';
-import 'GroupCalender.dart';
+import '../GroupCalender.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});

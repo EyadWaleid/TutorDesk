@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/AttendanceScreen.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/Attitude/AttitudeScreen.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/HomeWork/HomeWork.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
@@ -38,59 +39,60 @@ class DetailGroup extends StatelessWidget {
                     ),
                     AttendanceScreen(),
                     Homework(),
-                   AttendanceScreen(),
+                   AttitudeScreen(),
                     Center(
                       child: Text("Exam"),
                     )
                   ],
                 ),
               ),
-              Builder(
-                builder: (context) {
-                  final tabController = DefaultTabController.of(context);
-
-
-                  return ListenableBuilder(
-                    listenable: DefaultTabController.of(context),
-                    builder: (context, child) {
-                      if(tabController.index == 0){
-                        return SizedBox.shrink();
-                      }
-                      var label = "Save Attendance" ;
-                      if (tabController.index == 1) {
-                        label = "Save Attendance";
-                      }
-                      else if (tabController.index == 2) {
-                        label = "Save Homework";
-                      }
-                      else if (tabController.index == 3) {
-                        label = "Save Attitude";
-                      }
-                      else if (tabController.index == 4) {
-                        label = "Save Exam";
-                      }
-                      final controller = DefaultTabController.of(context);
-                      return Container(
-                        width:double.infinity ,
-                        height: 69.h,
-                        color: Colors.white,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w , vertical: 12.h),
-                        child:SizedBox(
-                          width:  double.infinity,
-                          child: MaterialButton(onPressed: () {},
-                            color: themeColor!.primaryColour,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                            child: Text( label, style: TextStyle(color: Colors.white , fontSize: 14.sp),),),
-                        ),
-                      );
-                    },
-                  );
-                }
-              )
+              SavingButton(themeColor)
           ],),
         ),
       ),
     );
+  }
+
+  Builder SavingButton(TutorDeskColours? themeColor) {
+    return Builder(
+              builder: (context) {
+                final tabController = DefaultTabController.of(context);
+                return ListenableBuilder(
+                  listenable: DefaultTabController.of(context),
+                  builder: (context, child) {
+                    if(tabController.index == 0){
+                      return SizedBox.shrink();
+                    }
+                    var label = "Save Attendance" ;
+                    if (tabController.index == 1) {
+                      label = "Save Attendance";
+                    }
+                    else if (tabController.index == 2) {
+                      label = "Save Homework";
+                    }
+                    else if (tabController.index == 3) {
+                      label = "Save Attitude";
+                    }
+                    else if (tabController.index == 4) {
+                      label = "Save Exam";
+                    }
+                    return Container(
+                      width:double.infinity ,
+                      height: 69.h,
+                      color: Colors.white,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w , vertical: 12.h),
+                      child:SizedBox(
+                        width:  double.infinity,
+                        child: MaterialButton(onPressed: () {},
+                          color: themeColor!.primaryColour,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          child: Text( label, style: TextStyle(color: Colors.white , fontSize: 14.sp),),),
+                      ),
+                    );
+                  },
+                );
+              }
+            );
   }
   Container DetailGroupAppBar(TutorDeskColours? themeColor) {
     return Container(

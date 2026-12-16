@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/StudentAttendentItem.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/StudentAttendentItem.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/HomeWork/HomeworkSummary.dart';
 import '../../../../../Core/Style/coloursExtention.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../Model/Student.dart';
-import '../AttendenceScreen/GroupCalender.dart';
+import '../GroupCalender.dart';
 import '../ToggleOption.dart';
 class Homework extends StatefulWidget {
    Homework({super.key});

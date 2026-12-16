@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../Core/Style/coloursExtention.dart';
 import '../../Model/Student.dart';
-import '../AttendenceScreen/GroupCalender.dart';
-import '../AttendenceScreen/StudentAttendentItem.dart';
+import '../GroupCalender.dart';
+import '../StudentAttendentItem.dart';
 import '../HomeWork/HomeworkSummary.dart';
 import '../ToggleOption.dart';
 
@@ -45,11 +45,11 @@ class _AttitudeScreenState extends State<AttitudeScreen> {
               children: [
                 GroupCalender(themeColor: themeColor) ,
                 SizedBox(height: 16.h,),
-                HomeworkSummary(present: 5, absent: 0, late: 0,),
+                HomeworkSummary(present: 5, absent: 0, late: 0, labels: ["Excellent" , "Good", "Poor"],icons: [Icons.star_border_purple500_sharp , Icons.thumb_up_alt_outlined , Icons.warning_amber ],),
                 SizedBox(height: 12.h,),
                 Row(
                   children: [
-                    Text("Students ( 5 )",style: TextStyle(fontSize: 14.sp,fontWeight: FontWeight.bold),),
+                    Text("Students ( ${_students.length} )",style: TextStyle(fontSize: 14.sp,fontWeight: FontWeight.bold),),
                     Spacer(),
                     TextButton(onPressed: (){
                       _markAllAsGood();
@@ -70,7 +70,7 @@ class _AttitudeScreenState extends State<AttitudeScreen> {
                   child: ListView.separated(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: 4,
+                      itemCount: _students.length,
                       separatorBuilder: (context, index) => Divider(height: 1, thickness: 1, color: themeColor.primaryBlack.withOpacity(0.06)) ,
                       itemBuilder: (context, index) => StudentAttendentItem(student: _students[index], onChanged: (status) => _setStatus(_students[index],status), options: [
                         ToggleOption<AttitudeStatus>( AttitudeStatus.excellent , iconData: Icons.star_border_purple500_sharp ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../Core/Style/coloursExtention.dart';
+import '../../../../Core/Style/coloursExtention.dart';
 
 class GroupCalender extends StatelessWidget {
   const GroupCalender({

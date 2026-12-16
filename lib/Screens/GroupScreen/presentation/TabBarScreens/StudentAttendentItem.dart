@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../Core/Style/coloursExtention.dart';
-import '../../Model/Student.dart';
-import '../ToggleOption.dart';
+import '../../../../Core/Style/coloursExtention.dart';
+import '../Model/Student.dart';
+import 'ToggleOption.dart';
 import 'StatusToggle.dart';
 
 class StudentAttendentItem<T> extends StatelessWidget {
