@@ -5,6 +5,7 @@ import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/Attitud
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/HomeWork/HomeWork.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
+import 'TabBarScreens/Student/StudentTab.dart';
 class DetailGroup extends StatelessWidget {
    DetailGroup({super.key});
   static const _tabs = ['Student','Attendance', 'Homework', 'Attitude', 'Exam'  ];
@@ -34,9 +35,7 @@ class DetailGroup extends StatelessWidget {
               Expanded(
                 child: TabBarView(
                   children: [
-                    Center(
-                      child: Text("Student"),
-                    ),
+                   StudentTab(),
                     AttendanceScreen(),
                     Homework(),
                    AttitudeScreen(),
