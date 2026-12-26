@@ -43,7 +43,6 @@ class _AttitudeScreenState extends State<AttitudeScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                GroupCalender(themeColor: themeColor) ,
                 SizedBox(height: 16.h,),
                 HomeworkSummary(present: 5, absent: 0, late: 0, labels: ["Excellent" , "Good", "Poor"],icons: [Icons.star_border_purple500_sharp , Icons.thumb_up_alt_outlined , Icons.warning_amber ],),
                 SizedBox(height: 12.h,),

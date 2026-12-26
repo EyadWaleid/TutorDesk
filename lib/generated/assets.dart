@@ -39,6 +39,9 @@ class $AssetsImagesGen {
   final SvgGenImage dollarIcon = const SvgGenImage(
     'lib/Core/assets/images/dollarIcon.svg',
   );
+  final SvgGenImage examIcon = const SvgGenImage(
+    'lib/Core/assets/images/examIcon.svg',
+  );
   final SvgGenImage examScore = const SvgGenImage(
     'lib/Core/assets/images/examScore.svg',
   );

@@ -4,14 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../Core/Style/coloursExtention.dart';
 import '../../../../../Core/Widgets/MainTextFormField.dart';
 class AddStudentView extends StatelessWidget {
-  const AddStudentView({super.key});
-
+   AddStudentView({super.key});
+  var studentNameController = TextEditingController();
+  var parentPhoneController = TextEditingController();
+  var parentNameController = TextEditingController();
+  var studentPhoneController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    var studentNameController = TextEditingController();
-    var parentPhoneController = TextEditingController();
-    var parentNameController = TextEditingController();
-    var studentPhoneController = TextEditingController();
+
     var themeColor = Theme.of(context).extension<TutorDeskColours>();
     return  Form(
             child: Column(

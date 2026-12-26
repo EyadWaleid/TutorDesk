@@ -46,7 +46,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                GroupCalender(themeColor: themeColor) ,
                 SizedBox(height: 16,),
                 AttendanceSummary(present: 4, late: 0, absent: 0),
                 SizedBox(height: 12,),

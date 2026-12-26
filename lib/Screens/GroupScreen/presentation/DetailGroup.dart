@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/AttendenceScreen/AttendanceScreen.dart';
-import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/Attitude/AttitudeScreen.dart';
+import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/ExamTab/ExamTab.dart';
 import 'package:tutordesk/Screens/GroupScreen/presentation/TabBarScreens/HomeWork/HomeWork.dart';
 
 import '../../../Core/Style/coloursExtention.dart';
+import 'TabBarScreens/AttitudeTab/AttitudeScreen.dart';
+import 'TabBarScreens/GroupCalender.dart';
 import 'TabBarScreens/Student/StudentTab.dart';
 class DetailGroup extends StatelessWidget {
    DetailGroup({super.key});
@@ -32,16 +34,17 @@ class DetailGroup extends StatelessWidget {
                   unselectedLabelColor: themeColor?.textGrey,
                 ),
               ) ,
+              SizedBox(height: 16.h,),
+              Calender(themeColor),
               Expanded(
                 child: TabBarView(
                   children: [
+
                    StudentTab(),
                     AttendanceScreen(),
                     Homework(),
                    AttitudeScreen(),
-                    Center(
-                      child: Text("Exam"),
-                    )
+                  ExamTab()
                   ],
                 ),
               ),
@@ -50,6 +53,31 @@ class DetailGroup extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Builder Calender(TutorDeskColours? themeColor) {
+    return Builder(
+              builder: (context) {
+                final tabController = DefaultTabController.of(context);
+
+                return ListenableBuilder(
+                  listenable: tabController,
+                  builder: (BuildContext context, Widget? child) {
+                    if(tabController.index != 0  ){
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: GroupCalender(themeColor: themeColor),
+                      );
+                    }
+                    return SizedBox(
+                      height: 0,
+                    );
+
+                  },
+
+                );
+              }
+            );
   }
 
   Builder SavingButton(TutorDeskColours? themeColor) {

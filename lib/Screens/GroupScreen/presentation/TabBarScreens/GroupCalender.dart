@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../Core/Style/coloursExtention.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 class GroupCalender extends StatelessWidget {
   const GroupCalender({
     super.key,
@@ -13,9 +13,9 @@ class GroupCalender extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50,
+      height: 65.h,
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 9 ),
+      padding: EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(

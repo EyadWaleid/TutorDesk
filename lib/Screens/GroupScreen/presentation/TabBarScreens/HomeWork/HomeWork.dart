@@ -8,11 +8,9 @@ import '../GroupCalender.dart';
 import '../ToggleOption.dart';
 class Homework extends StatefulWidget {
    Homework({super.key});
-
   @override
   State<Homework> createState() => _HomeworkState();
 }
-
 class _HomeworkState extends State<Homework> {
   final List<Student> _students = [
     Student(name: 'Ahmed Al-Rashidi', phone: '+966501234567', color: const Color(0xFF0D9488)),
@@ -20,7 +18,6 @@ class _HomeworkState extends State<Homework> {
     Student(name: 'Mohammed Al-Otaibi', phone: '+966503456789', color: const Color(0xFF10B981)),
     Student(name: 'Sara Al-Ghamdi', phone: '+966505678901', color: const Color(0xFFFF9800)),
   ];
-
    void _setStatus(Student student, HomeworkStatus status) {
      setState(() => student.homeworkStatus = status);
    }
@@ -31,12 +28,9 @@ class _HomeworkState extends State<Homework> {
        }
      });
    }
-
   @override
   Widget build(BuildContext context) {
-
     var themeColor = Theme.of(context).extension<TutorDeskColours>();
-
     return Scaffold(
       backgroundColor: themeColor?.backgroundColour,
       body: SafeArea(
@@ -45,7 +39,6 @@ class _HomeworkState extends State<Homework> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                GroupCalender(themeColor: themeColor) ,
                 SizedBox(height: 16,),
                 HomeworkSummary(present: 5, absent: 0, late: 0,),
                 SizedBox(height: 12,),
