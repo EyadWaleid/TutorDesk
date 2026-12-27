@@ -37,6 +37,8 @@ dependencies:
   flutter_svg: ^2.0.10
   drift: ^2.35.0 
   drift_flutter: ^0.3.1
+  bloc:
+  flutter_bloc:
 
 dev_dependencies:
   flutter_test:
@@ -54,7 +56,10 @@ dev_dependencies:
   flutter_screenutil:
   bloc:
   flutter_bloc:
-
+  get_it:
+  rxdart:
+  shared_preferences:
+  shimmer:
 
 
 

@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
   Color textGrey;
   Color primaryColour ;
   Color primaryBlack ;
+  Color primaryLightGreen ;
+  Color primaryOffWhite;
 
   TutorDeskColours({
     required this.backgroundColour,
@@ -16,8 +18,11 @@ import 'package:flutter/material.dart';
     required this.textColour,
     required this.textGrey,
     required this.primaryColour,
-    required this.primaryBlack
+    required this.primaryBlack,
+  required this.primaryLightGreen,
+    required this.primaryOffWhite,
   });
+
 
   @override
   ThemeExtension<TutorDeskColours> copyWith({
@@ -27,7 +32,9 @@ import 'package:flutter/material.dart';
     Color? textColour,
     Color? textGrey,
     Color? primaryColour,
-    Color? primaryBlack
+    Color? primaryBlack ,
+    Color? primaryLightGreen,
+    Color? primaryOffWhite
   }) {
     return TutorDeskColours(
       backgroundColour: backgroundColour ?? this.backgroundColour,
@@ -36,7 +43,7 @@ import 'package:flutter/material.dart';
       textColour: textColour ?? this.textColour,
       textGrey: textGrey ?? this.textGrey,
       primaryColour: primaryColour ?? this.primaryColour,
-      primaryBlack: primaryBlack ?? this.primaryBlack,
+      primaryBlack: primaryBlack ?? this.primaryBlack, primaryLightGreen: primaryLightGreen ?? this.primaryLightGreen, primaryOffWhite:this.primaryOffWhite ?? this.primaryOffWhite,
     );
   }
 
@@ -47,6 +54,7 @@ import 'package:flutter/material.dart';
       ) {
     if (other is! TutorDeskColours) return this;
     return TutorDeskColours(
+      primaryOffWhite: Color.lerp(primaryOffWhite, other.primaryOffWhite, t)!,
       backgroundColour: Color.lerp(
         backgroundColour,
         other.backgroundColour,
@@ -60,7 +68,7 @@ import 'package:flutter/material.dart';
       )!,
       textColour: Color.lerp(textColour, other.textColour, t)!,
       textGrey: Color.lerp(textGrey, other.textGrey, t)!, primaryColour: Color.lerp(primaryColour, other.primaryColour, t)!
-        , primaryBlack: Color.lerp(primaryBlack, other.primaryBlack, t)!
+        , primaryBlack: Color.lerp(primaryBlack, other.primaryBlack, t)!, primaryLightGreen: Color.lerp(primaryLightGreen,other.primaryLightGreen, t)!
     );
   }
 }
