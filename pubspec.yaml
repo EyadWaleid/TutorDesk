@@ -37,6 +37,8 @@ dependencies:
   flutter_svg: ^2.0.10
   drift: ^2.35.0 
   drift_flutter: ^0.3.1
+  bloc:
+  flutter_bloc:
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +52,16 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.35.0
   build_runner: ^2.15.1
+  go_router:
+  flutter_screenutil:
+  bloc:
+  flutter_bloc:
+  get_it:
+  rxdart:
+  shared_preferences:
+  shimmer:
+
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
