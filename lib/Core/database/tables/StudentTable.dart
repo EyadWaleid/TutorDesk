@@ -8,15 +8,14 @@ class StudentTable  extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
   TextColumn get phoneNumber => text()();
-  TextColumn get address => text()();
+  TextColumn get parentName => text()();
   TextColumn get gender => text()();
   TextColumn get parentPhoneNumber => text()();
-  BoolColumn get isPaid => boolean()();
   IntColumn get classId => integer().nullable().references(ClassTable, #id,onDelete: KeyAction.cascade)();
 }
 class StudentWithAssignment extends Table{
   IntColumn get studentId => integer().references(StudentTable, #id,onDelete: KeyAction.cascade)();
-  IntColumn get assignmentId => integer().references(AssignmentTable, #id,onDelete: KeyAction.cascade)();
+  IntColumn get assignmentId => integer().references(Homeworks, #id,onDelete: KeyAction.cascade)();
 }
 
 class StudentWithExam extends Table{

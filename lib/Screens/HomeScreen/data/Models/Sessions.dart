@@ -4,16 +4,16 @@ class Sessions {
   final int? id;
   final String name;
   final int salaryPerStudent;
-  final String startTime;
-  final String date;
+  // final String startTime;
+  // final String date;
   final String whatsAppGroup;
 
   Sessions({
     this.id,
     required this.name,
     required this.salaryPerStudent,
-    required this.startTime,
-    required this.date,
+    // required this.startTime,
+    // required this.date,
     required this.whatsAppGroup,
   });
 
@@ -23,8 +23,8 @@ class Sessions {
       id: data.id,
       name: data.name,
       salaryPerStudent: data.salaryPerStudent,
-      startTime: data.time,
-      date: data.date,
+      // startTime: data.time,
+      // date: data.date,
       whatsAppGroup: data.whatsAppGroup,
     );
   }

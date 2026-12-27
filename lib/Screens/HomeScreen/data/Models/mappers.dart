@@ -7,8 +7,6 @@ extension ClassTableDataX on ClassTableData {
       id: id,
       name: name,
       salaryPerStudent: salaryPerStudent,
-      startTime: time,
-      date: date,
       whatsAppGroup: whatsAppGroup,
     );
   }
@@ -20,8 +18,7 @@ extension SessionsX on Sessions {
       id: id != null ? Value(id!) : const Value.absent(),
       name: name,
       salaryPerStudent: salaryPerStudent,
-      time: startTime,
-      date: date,
+
       whatsAppGroup: whatsAppGroup,
     );
   }
