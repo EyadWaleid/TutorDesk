@@ -9,6 +9,7 @@ import '../../Screens/HomeScreen/Domain/GetNumberOfSessions.dart';
 import '../../Screens/HomeScreen/Domain/GetNumberOfStudents.dart';
 import '../../Screens/HomeScreen/Domain/GetUserUpcomingSessions.dart';
 import '../../Screens/HomeScreen/presentation/Cubit/home_cubit.dart';
+import '../database/DAO/classDAO.dart';
 final getIt = GetIt.instance;
 Future<void> setupLocator() async {
   final sharedPrefs = await SharedPreferences.getInstance();
@@ -18,13 +19,13 @@ Future<void> setupLocator() async {
     dispose: (db) => db.close(),
   );
   // 2. Register AcademicDao, injecting the AppDatabase instance from getIt
-  // getIt.registerLazySingleton<AcademicDao>(
-  //       () => AcademicDao(getIt<AppDatabase>()),
-  // );
-  // // 3. Register HomeRepo, injecting the AcademicDao instance from getIt
-  // getIt.registerLazySingleton<HomeRepo>(
-  //       () => HomeRepoImp(academicDao: getIt<AcademicDao>()),
-  // );
+  getIt.registerLazySingleton<StudyGroupsDao>(
+        () => StudyGroupsDao(getIt<AppDatabase>()),
+  );
+  // 3. Register HomeRepo, injecting the AcademicDao instance from getIt
+  getIt.registerLazySingleton<HomeRepo>(
+        () => HomeRepoImp(studyGroupsDao: getIt<StudyGroupsDao>()),
+  );
 // 3. Use Cases (Inject the SAME HomeRepo instance into all of them)
   getIt.registerLazySingleton<GetUserUpcomingSessions>(
         () => GetUserUpcomingSessions(homeRepo: getIt<HomeRepo>()),

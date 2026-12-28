@@ -1,10 +1,10 @@
 import 'package:tutordesk/Screens/HomeScreen/data/Models/Sessions.dart';
-import 'package:tutordesk/Screens/HomeScreen/data/Models/mappers.dart';
-
+import '../../../../Core/database/DAO/classDAO.dart';
 import 'HomeRepo.dart';
 
 class HomeRepoImp implements HomeRepo{
-  HomeRepoImp();
+  StudyGroupsDao _studyGroupsDao ;
+  HomeRepoImp({required this._studyGroupsDao});
   @override
   @override
   Stream<List<Sessions>> getUpcomingSessions() => getUpcomingSessionsMockUp();

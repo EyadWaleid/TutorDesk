@@ -7,7 +7,7 @@ import 'package:tutordesk/Core/database/tables/LessonRecords.dart';
 import 'package:tutordesk/Core/database/tables/LessonsTable.dart';
 import 'package:tutordesk/Core/database/tables/StudentTable.dart';
 import 'package:tutordesk/Core/database/tables/enum.dart';
-import 'DAO/ClassDAO.dart';
+import 'DAO/classDAO.dart';
 import 'DAO/StudentDAO.dart';
 part 'AppDatabase.g.dart';
 @DriftDatabase(
