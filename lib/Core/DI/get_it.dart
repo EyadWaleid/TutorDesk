@@ -1,6 +1,5 @@
 import 'package:get_it/get_it.dart';
 import 'package:tutordesk/Core/database/AppDatabase.dart';
-import 'package:tutordesk/Core/database/DAO/academic_dao.dart';
 import 'package:tutordesk/Screens/HomeScreen/data/repo/HomeRepo.dart';
 import 'package:tutordesk/Screens/HomeScreen/data/repo/HomeRepoImp.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,12 +18,12 @@ Future<void> setupLocator() async {
     dispose: (db) => db.close(),
   );
   // 2. Register AcademicDao, injecting the AppDatabase instance from getIt
-  getIt.registerLazySingleton<AcademicDao>(
-        () => AcademicDao(getIt<AppDatabase>()),
-  );
-  // 3. Register HomeRepo, injecting the AcademicDao instance from getIt
-  getIt.registerLazySingleton<HomeRepo>(
-        () => HomeRepoImp(academicDao: getIt<AcademicDao>()),
+  // getIt.registerLazySingleton<AcademicDao>(
+  //       () => AcademicDao(getIt<AppDatabase>()),
+  // );
+  // // 3. Register HomeRepo, injecting the AcademicDao instance from getIt
+  // getIt.registerLazySingleton<HomeRepo>(
+  //       () => HomeRepoImp(academicDao: getIt<AcademicDao>()),
   );
 // 3. Use Cases (Inject the SAME HomeRepo instance into all of them)
   getIt.registerLazySingleton<GetUserUpcomingSessions>(

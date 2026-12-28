@@ -25,41 +25,30 @@ class $AssetsImagesGen {
   const $AssetsImagesGen();
 
   final SvgGenImage container = const SvgGenImage(
-    'lib/Core/assets/images/Container.svg',
-  );
+      'lib/Core/assets/images/Container.svg');
   final SvgGenImage attendanceIcon = const SvgGenImage(
-    'lib/Core/assets/images/attendanceIcon.svg',
-  );
+      'lib/Core/assets/images/attendanceIcon.svg');
   final SvgGenImage clockIcon = const SvgGenImage(
-    'lib/Core/assets/images/clockIcon.svg',
-  );
+      'lib/Core/assets/images/clockIcon.svg');
   final SvgGenImage databaseIcon = const SvgGenImage(
-    'lib/Core/assets/images/databaseIcon.svg',
-  );
+      'lib/Core/assets/images/databaseIcon.svg');
   final SvgGenImage dollarIcon = const SvgGenImage(
-    'lib/Core/assets/images/dollarIcon.svg',
-  );
+      'lib/Core/assets/images/dollarIcon.svg');
   final SvgGenImage examIcon = const SvgGenImage(
     'lib/Core/assets/images/examIcon.svg',
   );
   final SvgGenImage examScore = const SvgGenImage(
-    'lib/Core/assets/images/examScore.svg',
-  );
+      'lib/Core/assets/images/examScore.svg');
   final SvgGenImage homeIcon = const SvgGenImage(
-    'lib/Core/assets/images/homeIcon.svg',
-  );
+      'lib/Core/assets/images/homeIcon.svg');
   final SvgGenImage langauageIcon = const SvgGenImage(
-    'lib/Core/assets/images/langauageIcon.svg',
-  );
+      'lib/Core/assets/images/langauageIcon.svg');
   final SvgGenImage settingsIcon = const SvgGenImage(
-    'lib/Core/assets/images/settingsIcon.svg',
-  );
+      'lib/Core/assets/images/settingsIcon.svg');
   final SvgGenImage trashIcon = const SvgGenImage(
-    'lib/Core/assets/images/trashIcon.svg',
-  );
+      'lib/Core/assets/images/trashIcon.svg');
   final SvgGenImage walletIcon = const SvgGenImage(
-    'lib/Core/assets/images/walletIcon.svg',
-  );
+      'lib/Core/assets/images/walletIcon.svg');
   final SvgGenImage whatsApp = const SvgGenImage(
     'lib/Core/assets/images/whatsApp.svg',
   );
@@ -69,6 +58,7 @@ class AssetGenImage {
   const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
 
   final String _assetName;
+
 
   final Size? size;
   final Set<String> flavors;
@@ -126,8 +116,15 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({AssetBundle? bundle, String? package}) {
-    return AssetImage(_assetName, bundle: bundle, package: package);
+  ImageProvider provider({
+    AssetBundle? bundle,
+    String? package,
+  }) {
+    return AssetImage(
+      _assetName,
+      bundle: bundle,
+      package: package,
+    );
   }
 
   Widget custom({
@@ -205,3 +202,4 @@ class SvgGenImage {
 
   String get keyName => _assetName;
 }
+

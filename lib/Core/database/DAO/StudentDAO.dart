@@ -1,5 +1,11 @@
 import 'package:drift/drift.dart';
 import '../AppDatabase.dart';
+import '../tables/AssigmentTable.dart';
+import '../tables/ExamTable.dart';
+import '../tables/LessonRecords.dart';
+import '../tables/LessonsTable.dart';
+import '../tables/StudentTable.dart';
+import '../tables/enum.dart';
 // also import your files for StudentTable, LessonsTable, LessonRecords,
 // HomeworkResults, ExamTable, ExamScores and the enums
 
@@ -45,7 +51,6 @@ class StudentDao extends DatabaseAccessor<AppDatabase>
       ..addColumns([total, attended])
       ..where(lessonRecords.studentId.equals(studentId) &
       lessonRecords.attendance.isNotNull());
-
     return query.watchSingle().map(
           (row) => Progress(row.read(attended) ?? 0, row.read(total) ?? 0),
     );
@@ -79,7 +84,6 @@ class StudentDao extends DatabaseAccessor<AppDatabase>
         OrderingTerm.desc(examTable.id),
       ])
       ..limit(1);
-
     return query.watchSingleOrNull().map((row) {
       if (row == null) return null;
       final exam = row.readTable(examTable);

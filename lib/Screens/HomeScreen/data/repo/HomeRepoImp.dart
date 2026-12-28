@@ -1,4 +1,3 @@
-import 'package:tutordesk/Core/database/DAO/academic_dao.dart';
 import 'package:tutordesk/Screens/HomeScreen/data/Models/Sessions.dart';
 import 'package:tutordesk/Screens/HomeScreen/data/Models/mappers.dart';
 

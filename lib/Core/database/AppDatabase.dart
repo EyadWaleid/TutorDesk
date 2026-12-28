@@ -29,8 +29,6 @@ part 'AppDatabase.g.dart';
     ExamScores,
   ],
   daos: [
-    AcademicDao,
-    AssessmentDao,
     StudyGroupsDao,
     StudentDao
   ],
