@@ -24,7 +24,7 @@ Future<void> setupLocator() async {
   // // 3. Register HomeRepo, injecting the AcademicDao instance from getIt
   // getIt.registerLazySingleton<HomeRepo>(
   //       () => HomeRepoImp(academicDao: getIt<AcademicDao>()),
-  );
+  // );
 // 3. Use Cases (Inject the SAME HomeRepo instance into all of them)
   getIt.registerLazySingleton<GetUserUpcomingSessions>(
         () => GetUserUpcomingSessions(homeRepo: getIt<HomeRepo>()),

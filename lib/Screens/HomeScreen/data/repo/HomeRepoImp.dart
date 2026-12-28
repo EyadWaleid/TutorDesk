@@ -4,31 +4,24 @@ import 'package:tutordesk/Screens/HomeScreen/data/Models/mappers.dart';
 import 'HomeRepo.dart';
 
 class HomeRepoImp implements HomeRepo{
-  AcademicDao _academicDao ;
-  HomeRepoImp({required this._academicDao});
+  HomeRepoImp();
   @override
-  Stream<List<Sessions>> getUpcomingSessions() {
-    return _academicDao.watchUpcomingSessions(DateTime.now()).map((event) =>
-        event.map((e) => e.toSessions()).toList(),);
-  }
   @override
-  Stream<int> getNumberOfGroups() {
-    return _academicDao.watchNumberOfUpcomingSessions();
-  }
+  Stream<List<Sessions>> getUpcomingSessions() => getUpcomingSessionsMockUp();
+
   @override
-  Stream<int> getNumberOfSessions() {
-    return  _academicDao.watchNumberOfUpcomingSessions();
-  }
+  Stream<int> getNumberOfGroups() => getNumberOfGroupsMockUp();
+
   @override
-  Stream<int> getNumberOfStudents() {
-    return  _academicDao.watchNumberOfStudents();
-  }
+  Stream<int> getNumberOfSessions() => getNumberOfSessionsMockUp();
+
   @override
-  Stream<int> getNumberOfClasses() {
-  return _academicDao.watchNumberOfUpcomingSessions();
-  }
-  List<Sessions> getUpcomingSessionsMockUp() {
-    return [
+  Stream<int> getNumberOfStudents() => getNumberOfStudentsMockUp();
+
+  @override
+  Stream<int> getNumberOfClasses() => getNumberOfClassesMockUp();
+  Stream<List<Sessions>> getUpcomingSessionsMockUp() {
+    return Stream.value([
       Sessions(
         id: 1,
         name: "Mathematics - Grade Primary 5",
@@ -53,18 +46,22 @@ class HomeRepoImp implements HomeRepo{
         // date: "10/5/2025",
         whatsAppGroup: "https://chat.whatsapp.com/sampleLink3",
       ),
-    ];
+    ]);
   }
-  int getNumberOfSessionsMockUp() {
-    return 10 ;
+
+  Stream<int> getNumberOfSessionsMockUp() {
+    return Stream.value(10);
   }
-  int getNumberOfClassesMockUp() {
-    return 10;
+
+  Stream<int> getNumberOfClassesMockUp() {
+    return Stream.value(10);
   }
-  int getNumberOfStudentsMockUp() {
-    return 50;
+
+  Stream<int> getNumberOfStudentsMockUp() {
+    return Stream.value(50);
   }
-  int getNumberOfGroupsMockUp() {
-    return 10;
+
+  Stream<int> getNumberOfGroupsMockUp() {
+    return Stream.value(10);
   }
 }
