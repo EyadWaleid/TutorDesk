@@ -39,8 +39,11 @@ class StudentDao extends DatabaseAccessor<AppDatabase>
       ..orderBy([(s) => OrderingTerm.asc(s.name)]))
         .watch();
   }
-
-  // 2. Attended lessons out of lessons where attendance was taken
+   // 2. Total Students
+  Stream<List<StudentTableData>> watchStudents() {
+    return (select(studentTable).watch());
+  }
+  // 3. Attended lessons out of lessons where attendance was taken
   Stream<Progress> watchAttendance(int studentId) {
     final total = countAll();
     final attended = countAll(
@@ -56,7 +59,7 @@ class StudentDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  // 3. Done homework out of checked homework
+  // 4. Done homework out of checked homework
   Stream<Progress> watchHomework(int studentId) {
     final total = countAll();
     final done = countAll(
@@ -72,7 +75,7 @@ class StudentDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
-  // 4. Latest exam score, or null if there's none
+  // 5. Latest exam score, or null if there's none
   Stream<LastExam?> watchLastExam(int studentId) {
     final query = select(examScores).join([
       innerJoin(examTable, examTable.id.equalsExp(examScores.examId)),

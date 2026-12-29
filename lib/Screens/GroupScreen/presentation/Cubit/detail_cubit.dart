@@ -1,16 +1,13 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
+import 'package:tutordesk/Screens/HomeScreen/data/Models/Sessions.dart';
 
 part 'detail_state.dart';
 
 class DetailCubit extends Cubit<DetailState> {
   DetailCubit() : super(DetailInitial());
+ List<Sessions> GetAllGroups(){
+   return
+ }
 
-// Get Group Detail => Passe
-// Get  Student List =>
-// Get Exam List =>
-// Get AttendanceList =>
-// Get Assignment List =>
-// Get ExamList =>
-// GetAttitudeList =>
  }

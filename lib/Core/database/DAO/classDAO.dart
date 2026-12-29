@@ -7,14 +7,12 @@ part 'classDAO.g.dart'; // must match this file's name
 class GroupWithDays {
   GroupWithDays(this.group, this.days);
   final ClassTableData group;
-  final List<GroupDays> days;
+  final List<GroupDay> days;
 }
-
 @DriftAccessor(tables: [ClassTable, GroupDays])
 class StudyGroupsDao extends DatabaseAccessor<AppDatabase>
     with _$StudyGroupsDaoMixin {
   StudyGroupsDao(super.db);
-
   // 1. All groups with their days and times
   Stream<List<GroupWithDays>> watchAllGroups() {
     final query = select(classTable).join([
@@ -27,7 +25,6 @@ class StudyGroupsDao extends DatabaseAccessor<AppDatabase>
 
     return query.watch().map(_combine);
   }
-
   // 2. Groups scheduled on a weekday, earliest first
   Stream<List<GroupWithDays>> watchGroupsForDay(int weekday) {
     final query = select(classTable).join([
@@ -38,8 +35,7 @@ class StudyGroupsDao extends DatabaseAccessor<AppDatabase>
 
     return query.watch().map(_combine);
   }
-
-// 3. Create a group and its days together
+  // 3. Create a group and its days together
   Future<int> createGroup({
     required String name,
     required int salaryPerStudent,
@@ -67,7 +63,6 @@ class StudyGroupsDao extends DatabaseAccessor<AppDatabase>
       return id;
     });
   }
-
   // A join returns one row per day, so merge rows of the same group
   List<GroupWithDays> _combine(List<TypedResult> rows) {
     final result = <int, GroupWithDays>{};
@@ -75,7 +70,7 @@ class StudyGroupsDao extends DatabaseAccessor<AppDatabase>
       final group = row.readTable(classTable);
       final item = result.putIfAbsent(group.id, () => GroupWithDays(group, []));
       final day = row.readTableOrNull(groupDays);
-      if (day != null) item.days.add(day as GroupDays);
+      if (day != null) item.days.add(day);
     }
     return result.values.toList();
   }
