@@ -14,14 +14,14 @@ extension ClassTableDataX on GroupWithDays {
     );
   }
 }
-// extension SessionsX on Sessions {
-//   ClassTableCompanion toCompanion() {
-//     return ClassTableCompanion.insert(
-//       id: id != null ? Value(id!) : const Value.absent(),
-//       name: name,
-//       salaryPerStudent: salaryPerStudent,
-//
-//       whatsAppGroup: whatsAppGroup,
-//     );
-//   }
-// }
+extension SessionsX on Sessions {
+  GroupWithDays toGroupWithDays() {
+    return GroupWithDays(ClassTableData(id: id!,
+        name: name,
+        salaryPerStudent: salaryPerStudent,
+        whatsAppGroup: whatsAppGroup),
+    [
+      GroupDay(groupId: id!, weekday: date, startMinute: startTime)
+    ]);
+  }
+}
